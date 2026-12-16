@@ -18,7 +18,7 @@ func GameEnded(winner: int)-> void:
 	print("GameEnded, winner: " + str(winner))
 	ScoreManager.AddVictoryToPlayer(winner)
 	StopMinigame()
-	#await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(1).timeout
 	TransitionToNextMinigame()
 
 func OnPlayerPressed(playerId: int) -> void:

@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://dalssxm0qj4fo" path="res://Minigames/PenguinsOnIceMinigame/Scripts/penguins_minigame_manager.gd" id="3_4lugv"]
 [ext_resource type="Texture2D" uid="uid://caifw0dj04n7v" path="res://Minigames/PenguinsOnIceMinigame/Sprites/RepeatingBackground.png" id="4_7t7mt"]
 [ext_resource type="Script" uid="uid://cl371ifgmqefv" path="res://Minigames/PenguinsOnIceMinigame/Scripts/temporal_gui.gd" id="4_lhu4m"]
+[ext_resource type="AudioStream" uid="uid://bw88v176j5ak" path="res://Minigames/PenguinsOnIceMinigame/Sprites/20261210_Pinguinos.mp3" id="4_q26go"]
+[ext_resource type="Script" uid="uid://7mgg57al57i0" path="res://Minigames/PenguinsOnIceMinigame/Scripts/audio_stream_player.gd" id="5_2h4v6"]
 [ext_resource type="Script" uid="uid://h8lanrifyor8" path="res://Minigames/PenguinsOnIceMinigame/Scripts/sprite_2d.gd" id="5_h8pre"]
 [ext_resource type="Script" uid="uid://n2cebx7jyypw" path="res://Minigames/PenguinsOnIceMinigame/Scripts/animated_sprite_2d.gd" id="7_twanv"]
 [ext_resource type="Texture2D" uid="uid://diespt48sa2da" path="res://Minigames/PenguinsOnIceMinigame/Sprites/PenguinAnimatedP1V2SpriteSheet.png" id="8_lio8g"]
@@ -16,14 +18,18 @@
 [ext_resource type="Texture2D" uid="uid://d3npbij1x1pe6" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P1.png" id="10_nd34a"]
 [ext_resource type="Texture2D" uid="uid://b4wf4nw0dtrtm" path="res://Minigames/PenguinsOnIceMinigame/Sprites/PenguinAnimatedP3SpriteSheet.png" id="10_twanv"]
 [ext_resource type="Script" uid="uid://dt42bqer0f0ex" path="res://Minigames/PenguinsOnIceMinigame/Scripts/player_2_animated_sprite_2d.gd" id="11_g53yu"]
+[ext_resource type="AudioStream" uid="uid://ddjg4as6oab12" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P1Cuack.wav" id="13_8trek"]
 [ext_resource type="Texture2D" uid="uid://cfx4om26acrr0" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P2.png" id="13_nbokq"]
 [ext_resource type="Script" uid="uid://biom2ubxasiut" path="res://Minigames/PenguinsOnIceMinigame/Scripts/player_3_animated_sprite_2d.gd" id="13_nd34a"]
 [ext_resource type="Texture2D" uid="uid://2oy1n1oto4mx" path="res://Minigames/PenguinsOnIceMinigame/Sprites/blackhole.png" id="14_7t7mt"]
 [ext_resource type="Script" uid="uid://d34ao1y1umhgk" path="res://Minigames/PenguinsOnIceMinigame/Scripts/black_circle.gd" id="14_bmrb2"]
 [ext_resource type="Script" uid="uid://dtbeyaqgln3h0" path="res://Minigames/PenguinsOnIceMinigame/Scripts/player_4_animated_sprite_2d.gd" id="15_hj43o"]
 [ext_resource type="Texture2D" uid="uid://l562lu1ilte6" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P3.png" id="16_q26go"]
+[ext_resource type="AudioStream" uid="uid://3kede42rv8n8" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P2Cuack.wav" id="17_ng4rg"]
 [ext_resource type="Texture2D" uid="uid://sumd3f4trivq" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P4.png" id="19_2h4v6"]
-[ext_resource type="Texture2D" uid="uid://c68jdb4vypkfa" path="res://Minigames/PenguinsOnIceMinigame/Sprites/followme.png" id="20_g53yu"]
+[ext_resource type="AudioStream" uid="uid://tmfsoc0xk70v" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P3Cuack.wav" id="21_2dcij"]
+[ext_resource type="AudioStream" uid="uid://bvv7esr0hkaj" path="res://Minigames/PenguinsOnIceMinigame/Sprites/P4Cuack.wav" id="25_c0nwc"]
+[ext_resource type="Texture2D" uid="uid://co8skuwyukjdu" path="res://Minigames/PenguinsOnIceMinigame/Sprites/FollowMeText.png" id="30_8trek"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_noisi"]
 atlas = ExtResource("10_7t7mt")
@@ -547,7 +553,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_gxhjp"]
 resource_name = "start"
-length = 0.6
+length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -555,7 +561,7 @@ tracks/0/path = NodePath(".:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.26666668, 0.6),
+"times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(14.59, 14.59)]
@@ -567,10 +573,10 @@ tracks/1/path = NodePath("Sprite2D2:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true, false]
+"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_noisi"]
@@ -581,12 +587,17 @@ _data = {
 
 [node name="PenguinsOnIceMinigame" type="Node" unique_id=270370904]
 script = ExtResource("1_sx033")
-minigame_time = 15.0
-number_of_steps = 16
+minigame_time = 16.95
+number_of_steps = 33
 minigameData = ExtResource("2_shv3y")
 
 [node name="PenguinsMinigameManager" type="Node" parent="." unique_id=425171757]
 script = ExtResource("3_4lugv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager" unique_id=1208572005]
+stream = ExtResource("4_q26go")
+volume_db = -10.0
+script = ExtResource("5_2h4v6")
 
 [node name="MinigameTimer" type="Timer" parent="PenguinsMinigameManager" unique_id=255962559]
 one_shot = true
@@ -631,6 +642,10 @@ position = Vector2(34.500004, 22.7)
 scale = Vector2(0.5203703, 0.5203703)
 texture = ExtResource("10_nd34a")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player1PenguinPosition/AnimatedSprite2D" unique_id=410339760]
+stream = ExtResource("13_8trek")
+volume_db = -5.0
+
 [node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player1PenguinPosition" unique_id=1834940470]
 texture_filter = 1
 scale = Vector2(10, 10)
@@ -652,6 +667,10 @@ script = ExtResource("11_g53yu")
 position = Vector2(14.2, 22.7)
 scale = Vector2(0.52, 0.52)
 texture = ExtResource("13_nbokq")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player2PenguinPosition/AnimatedSprite2D" unique_id=950797528]
+stream = ExtResource("17_ng4rg")
+volume_db = -5.0
 
 [node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player2PenguinPosition" unique_id=261159063]
 texture_filter = 1
@@ -675,6 +694,10 @@ position = Vector2(-7.500001, 22.7)
 scale = Vector2(0.52, 0.52)
 texture = ExtResource("16_q26go")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player3PenguinPosition/AnimatedSprite2D" unique_id=531466084]
+stream = ExtResource("21_2dcij")
+volume_db = -5.0
+
 [node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player3PenguinPosition" unique_id=1292700796]
 texture_filter = 1
 scale = Vector2(10, 10)
@@ -696,6 +719,10 @@ script = ExtResource("15_hj43o")
 position = Vector2(-29.900003, 22.7)
 scale = Vector2(0.52, 0.52)
 texture = ExtResource("19_2h4v6")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="PenguinsMinigameManager/Player4PenguinPosition/AnimatedSprite2D" unique_id=1732894873]
+stream = ExtResource("25_c0nwc")
+volume_db = -5.0
 
 [node name="NPCAnimatedSprite2D" type="AnimatedSprite2D" parent="PenguinsMinigameManager/Player4PenguinPosition" unique_id=2070741838]
 texture_filter = 1
@@ -835,7 +862,7 @@ texture = ExtResource("14_7t7mt")
 texture_filter = 1
 position = Vector2(-837, -131)
 scale = Vector2(10.796296, 10.796296)
-texture = ExtResource("20_g53yu")
+texture = ExtResource("30_8trek")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PenguinsMinigameManager/BlackCircle" unique_id=874203506]
 libraries/ = SubResource("AnimationLibrary_noisi")

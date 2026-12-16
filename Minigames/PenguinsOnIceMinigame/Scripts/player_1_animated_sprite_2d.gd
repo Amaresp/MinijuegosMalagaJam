@@ -1,6 +1,7 @@
 extends AnimatedSprite2D
 
 @onready var penguins_minigame_manager: Node = $"../.."
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var step_right: bool = false
 
@@ -20,4 +21,5 @@ func _play_step_animation(player_id, success) -> void:
 			play("step_left")
 	else:
 		play("bonk")
+		audio_stream_player.play()
 	step_right = !step_right

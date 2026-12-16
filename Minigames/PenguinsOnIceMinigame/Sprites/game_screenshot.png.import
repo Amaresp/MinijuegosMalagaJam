@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c68jdb4vypkfa"
-path="res://.godot/imported/followme.png-ff1ebfd3f4facb807796f99627399fdf.ctex"
+uid="uid://01imb1or0i5r"
+path="res://.godot/imported/game_screenshot.png-80d11899a2540dc006d1d17f265993b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Minigames/PenguinsOnIceMinigame/Sprites/followme.png"
-dest_files=["res://.godot/imported/followme.png-ff1ebfd3f4facb807796f99627399fdf.ctex"]
+source_file="res://Minigames/PenguinsOnIceMinigame/Sprites/game_screenshot.png"
+dest_files=["res://.godot/imported/game_screenshot.png-80d11899a2540dc006d1d17f265993b3.ctex"]
 
 [params]
 

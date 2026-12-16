@@ -10,6 +10,9 @@ signal player_stepped(player, success)
 @onready var submetronome_timer: Timer = $SubMetronomeTimer
 @onready var players_array: Array[Node2D] = [$Player1PenguinPosition, $Player2PenguinPosition, $Player3PenguinPosition, $Player4PenguinPosition]
 @onready var black_circle: Node2D = $BlackCircle
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+
+@onready var front_npc_animated_sprite_2d: AnimatedSprite2D = $FrontNPCPenguinPosition/AnimatedSprite2D
 
 var rhythm_points_array: Array[float] = [-1.0, -1.0, -1.0, -1.0]
 var is_step_taken_array: Array[float] = [false, false, false, false]
@@ -29,11 +32,18 @@ func _ready() -> void:
 func setup_minigame(minigame_time, players_ids, number_of_steps) -> void:
 	#TODO countdown with rhythm (1, 2, 3, and!)
 	players_ids_array = players_ids
+	time_between_steps = minigame_time / (number_of_steps + 1)
 	_setup_array(players_ids)
 	_setup_player_sprites(players_ids)
-	await get_tree().create_timer(1).timeout
+	audio_stream_player.play_song()
+	for step in 4:
+		print(step)
+		front_npc_animated_sprite_2d._play_step_animation()
+		if step == 3:
+			await get_tree().create_timer(0.25).timeout
+		else:
+			await get_tree().create_timer(time_between_steps).timeout
 	black_circle.start_anim_player()
-	await get_tree().create_timer(1).timeout
 	_setup_metronome(minigame_time, number_of_steps)
 	_setup_timer(minigame_time)
 
@@ -56,7 +66,7 @@ func _setup_player_sprites(players_ids) -> void:
 
 func _setup_metronome(minigame_time, number_of_steps) -> void:
 	steps_to_take = number_of_steps
-	time_between_steps = minigame_time / (number_of_steps + 1)
+	
 	metronome_timer.wait_time = time_between_steps
 	metronome_timer.timeout.connect(_on_metronome_timeout)
 	metronome_timer.start()
