@@ -19,18 +19,22 @@ $UI/NextSongUI/IMG_NextSong4/NextSongLabel4, $UI/NextSongUI/IMG_NextSong5/NextSo
  $UI/NextSongUI/IMG_NextSong5, $UI/NextSongUI/IMG_NextSong6, $UI/NextSongUI/IMG_NextSong7]
 @onready var next_song_player: AudioStreamPlayer = $UI/NextSongUI/NextSongPlayer
 @onready var button_image : Array[TextureRect] = [$UI/PhonesUI/Player1_Phone/ButtonPhone1, $UI/PhonesUI/Player2_Phone/ButtonPhone2, $UI/PhonesUI/Player3_Phone/ButtonPhone3, $UI/PhonesUI/Player4_Phone/ButtonPhone4]
+@onready var player_phone_image: Array[TextureRect] = [$UI/PhonesUI/Player1_Phone, $UI/PhonesUI/Player2_Phone, $UI/PhonesUI/Player3_Phone, $UI/PhonesUI/Player4_Phone]
 #endregion
 
 # lista de la siguiente canción
 var next_song_list : Array[String] = ["", "", "", "", "", "", "", ""]
 # lista de posibles canciones
-var player_song_list : Array[String] = []
+var player1_song : String
+var player2_song : String 
+var player3_song : String 
+var player4_song : String 
 # lista de jugadores
 var player_list : Array[int] = []
 @onready var player_timer_list: Array[Timer] = [$UI/PhonesUI/Player1_Phone/TimerPlayer1, $UI/PhonesUI/Player2_Phone/TimerPlayer2, $UI/PhonesUI/Player3_Phone/TimerPlayer3, $UI/PhonesUI/Player4_Phone/TimerPlayer4]
 @onready var player_audio_list: Array[AudioStreamPlayer] = [$UI/PhonesUI/Player1_Phone/Player1Audio, $UI/PhonesUI/Player2_Phone/Player2Audio, $UI/PhonesUI/Player3_Phone/Player3Audio, $UI/PhonesUI/Player4_Phone/Player4Audio]
 var player_punishment : float = 0.35
-var player_color_list : Array[Color] = [Color(0.00, 0.61, 0.45, 1), Color(0.94, 0.89, 0.25, 1), Color(0.80, 0.47, 0.65, 1), Color(0.83, 0.36, 0, 1)]
+var player_color_list : Array[Color] = [Color(0.337, 0.706, 0.914, 1.0), Color(0.0, 0.62, 0.451, 1.0), Color(0.941, 0.894, 0.259, 1.0), Color(0.8, 0.475, 0.655, 1.0)]
 var player
 # lo que le queda a la siguiente canción
 @onready var song_timer: Timer = $Timer
@@ -38,6 +42,8 @@ var player
 
 var song_times := [6, 7, 8, 9]
 var song_modes := ["slow", "fast", "normal"]
+
+var player_num : int
 	
 func _process(float) -> void:
 	time_left_label.text = str(int(song_timer.time_left))
@@ -63,7 +69,7 @@ func onPlayer1AnimationEnd():
 	player_audio_list[0].play()
 	button_image[0].visible=false
 	player_list.push_front(0)
-	next_song_list.push_front(player_song_list[0])
+	next_song_list.push_front(player1_song)
 	next_song_list.pop_back()
 	UpdateNextSongLabel(0)
 	player_timer_list[0].wait_time += player_punishment
@@ -73,7 +79,7 @@ func onPlayer2AnimationEnd():
 	player_audio_list[1].play()
 	button_image[1].visible=false
 	player_list.push_front(1)
-	next_song_list.push_front(player_song_list[1])
+	next_song_list.push_front(player2_song)
 	next_song_list.pop_back()
 	UpdateNextSongLabel(1)
 	player_timer_list[1].wait_time += player_punishment
@@ -83,7 +89,7 @@ func onPlayer3AnimationEnd():
 	player_audio_list[2].play()
 	button_image[2].visible=false
 	player_list.push_front(2)
-	next_song_list.push_front(player_song_list[2])
+	next_song_list.push_front(player3_song)
 	next_song_list.pop_back()
 	UpdateNextSongLabel(2)
 	player_timer_list[2].wait_time += player_punishment
@@ -93,7 +99,7 @@ func onPlayer4AnimationEnd():
 	player_audio_list[3].play()
 	button_image[3].visible=false
 	player_list.push_front(3)
-	next_song_list.push_front(player_song_list[3])
+	next_song_list.push_front(player4_song)
 	next_song_list.pop_back()
 	UpdateNextSongLabel(3)
 	player_timer_list[3].wait_time += player_punishment
@@ -106,10 +112,18 @@ func SetUp() -> void:
 	var player_count := player_list.size()
 	var pos:int = 0
 	for player_id in player_list:
+		#activar movil del jugador en la interfaz
+		player_phone_image[player_id].visible=true
 		var player_name := PlayersController.GetPlayerNickName(player_id)
 		if player_name == "": player_name == "J" + str(player_id + 1)
-		#activar movil del jugador en la interfaz
-		player_song_list.push_back(player_name + " - " + random_song_list.pop_at(randi_range(0, random_song_list.size()-1)))
+		if player_id == 0:
+			player1_song = player_name + " - " + random_song_list.pop_at(randi_range(0, random_song_list.size()-1))
+		elif player_id == 1:
+			player2_song = player_name + " - " + random_song_list.pop_at(randi_range(0, random_song_list.size()-1))
+		elif player_id == 2:
+			player3_song = player_name + " - " + random_song_list.pop_at(randi_range(0, random_song_list.size()-1))
+		elif player_id == 3:
+			player4_song = player_name + " - " + random_song_list.pop_at(randi_range(0, random_song_list.size()-1))
 		pos += 1
 #endregion
 	

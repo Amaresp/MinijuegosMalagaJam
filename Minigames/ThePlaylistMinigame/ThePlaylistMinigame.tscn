@@ -411,6 +411,7 @@ stream = ExtResource("8_i0i8j")
 [node name="PhonesUI" type="Node" parent="UI" unique_id=1919679284]
 
 [node name="Player1_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=1819662864]
+visible = false
 offset_left = 1131.0
 offset_top = -176.99997
 offset_right = 3051.0
@@ -456,6 +457,7 @@ stream = ExtResource("10_l6jsd")
 pitch_scale = 0.64
 
 [node name="Player2_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=91905288]
+visible = false
 offset_left = 2268.0
 offset_top = 1063.0
 offset_right = 4188.0
@@ -493,6 +495,7 @@ libraries/ = SubResource("AnimationLibrary_8h40b")
 stream = ExtResource("10_l6jsd")
 
 [node name="Player3_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=302075994]
+visible = false
 offset_left = -269.00003
 offset_top = -10.000008
 offset_right = 1651.0
@@ -531,6 +534,7 @@ stream = ExtResource("10_l6jsd")
 pitch_scale = 1.25
 
 [node name="Player4_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=690330919]
+visible = false
 offset_left = 797.0001
 offset_top = 1317.0
 offset_right = 2717.0
