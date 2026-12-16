@@ -7,8 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://gvtg13laseks" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_BG3.png" id="5_pwh0f"]
 [ext_resource type="Texture2D" uid="uid://b3k55c1blmtp5" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_TV.png" id="6_w60i8"]
 [ext_resource type="Texture2D" uid="uid://bu41t820juqy1" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_Canción.png" id="7_1ipwy"]
+[ext_resource type="AudioStream" uid="uid://cln1hfwaxhbvd" path="res://Minigames/ThePlaylistMinigame/Audio/powerUp.wav" id="8_i0i8j"]
 [ext_resource type="Texture2D" uid="uid://bedsy255ecfrd" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_Móvil.png" id="8_sp821"]
 [ext_resource type="Texture2D" uid="uid://brn6dm3h1jenn" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_Botón.png" id="9_pwh0f"]
+[ext_resource type="AudioStream" uid="uid://bgxoxnhmtxk0r" path="res://Minigames/ThePlaylistMinigame/Audio/click.wav" id="10_l6jsd"]
 [ext_resource type="Texture2D" uid="uid://8uqe4d8e7wc" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_Dedo1.png" id="10_yxec2"]
 [ext_resource type="Texture2D" uid="uid://crfdkqq4tfru2" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_Dedo2.png" id="11_l6jsd"]
 [ext_resource type="Texture2D" uid="uid://o7asbypf2xwx" path="res://Minigames/ThePlaylistMinigame/Sprites/IMG_Dedo3.png" id="12_i0i8j"]
@@ -403,6 +405,9 @@ vertical_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
 
+[node name="NextSongPlayer" type="AudioStreamPlayer" parent="UI/NextSongUI" unique_id=1006405421]
+stream = ExtResource("8_i0i8j")
+
 [node name="PhonesUI" type="Node" parent="UI" unique_id=1919679284]
 
 [node name="Player1_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=1819662864]
@@ -414,7 +419,7 @@ rotation = 2.443461
 texture = ExtResource("8_sp821")
 
 [node name="ButtonPhone1" type="TextureRect" parent="UI/PhonesUI/Player1_Phone" unique_id=1827876842]
-modulate = Color(0, 0.61960787, 0.4509804, 1)
+modulate = Color(0.3372549, 0.7058824, 0.9137255, 1)
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -439,6 +444,17 @@ offset_top = 0.00030517578
 offset_right = 1920.0002
 offset_bottom = 1080.0002
 
+[node name="TimerPlayer1" type="Timer" parent="UI/PhonesUI/Player1_Phone" unique_id=801893789]
+wait_time = 0.25
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/PhonesUI/Player1_Phone" unique_id=1507962197]
+root_node = NodePath("../../../FingersUI")
+libraries/ = SubResource("AnimationLibrary_8h40b")
+
+[node name="Player1Audio" type="AudioStreamPlayer" parent="UI/PhonesUI/Player1_Phone" unique_id=263650238]
+stream = ExtResource("10_l6jsd")
+pitch_scale = 0.64
+
 [node name="Player2_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=91905288]
 offset_left = 2268.0
 offset_top = 1063.0
@@ -448,7 +464,7 @@ rotation = -2.443461
 texture = ExtResource("8_sp821")
 
 [node name="ButtonPhone2" type="TextureRect" parent="UI/PhonesUI/Player2_Phone" unique_id=1135442767]
-modulate = Color(0.9411765, 0.89411765, 0.25882354, 1)
+modulate = Color(0, 0.61960787, 0.4509804, 1)
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -466,6 +482,16 @@ text = "Enviar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TimerPlayer2" type="Timer" parent="UI/PhonesUI/Player2_Phone" unique_id=998406877]
+wait_time = 0.25
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/PhonesUI/Player2_Phone" unique_id=879988567]
+root_node = NodePath("../../../FingersUI")
+libraries/ = SubResource("AnimationLibrary_8h40b")
+
+[node name="Player2Audio" type="AudioStreamPlayer" parent="UI/PhonesUI/Player2_Phone" unique_id=2093600742]
+stream = ExtResource("10_l6jsd")
+
 [node name="Player3_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=302075994]
 offset_left = -269.00003
 offset_top = -10.000008
@@ -475,7 +501,7 @@ rotation = 0.7853982
 texture = ExtResource("8_sp821")
 
 [node name="ButtonPhone3" type="TextureRect" parent="UI/PhonesUI/Player3_Phone" unique_id=1773103542]
-modulate = Color(0.8, 0.4745098, 0.654902, 1)
+modulate = Color(0.9411765, 0.89411765, 0.25882354, 1)
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -493,6 +519,17 @@ text = "Enviar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TimerPlayer3" type="Timer" parent="UI/PhonesUI/Player3_Phone" unique_id=878559342]
+wait_time = 0.25
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/PhonesUI/Player3_Phone" unique_id=785798770]
+root_node = NodePath("../../../FingersUI")
+libraries/ = SubResource("AnimationLibrary_8h40b")
+
+[node name="Player3Audio" type="AudioStreamPlayer" parent="UI/PhonesUI/Player3_Phone" unique_id=1008937883]
+stream = ExtResource("10_l6jsd")
+pitch_scale = 1.25
+
 [node name="Player4_Phone" type="TextureRect" parent="UI/PhonesUI" unique_id=690330919]
 offset_left = 797.0001
 offset_top = 1317.0
@@ -502,7 +539,7 @@ rotation = -0.7853982
 texture = ExtResource("8_sp821")
 
 [node name="ButtonPhone4" type="TextureRect" parent="UI/PhonesUI/Player4_Phone" unique_id=1647631292]
-modulate = Color(0.8352941, 0.36862746, 0, 1)
+modulate = Color(0.8, 0.4745098, 0.654902, 1)
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
@@ -520,10 +557,18 @@ text = "Enviar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FingersUI" type="Node" parent="UI" unique_id=292940803]
+[node name="TimerPlayer4" type="Timer" parent="UI/PhonesUI/Player4_Phone" unique_id=1404536558]
+wait_time = 0.25
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/FingersUI" unique_id=1507962197]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/PhonesUI/Player4_Phone" unique_id=1860789497]
+root_node = NodePath("../../../FingersUI")
 libraries/ = SubResource("AnimationLibrary_8h40b")
+
+[node name="Player4Audio" type="AudioStreamPlayer" parent="UI/PhonesUI/Player4_Phone" unique_id=1759180361]
+stream = ExtResource("10_l6jsd")
+pitch_scale = 1.5
+
+[node name="FingersUI" type="Node" parent="UI" unique_id=292940803]
 
 [node name="Player1" type="TextureRect" parent="UI/FingersUI" unique_id=15077669]
 offset_left = -908.99994
@@ -559,3 +604,7 @@ texture = ExtResource("13_wab8o")
 flip_v = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="UI/PhonesUI/Player1_Phone/TimerPlayer1" to="." method="_on_timer_player_1_timeout"]
+[connection signal="timeout" from="UI/PhonesUI/Player2_Phone/TimerPlayer2" to="." method="_on_timer_player_2_timeout"]
+[connection signal="timeout" from="UI/PhonesUI/Player3_Phone/TimerPlayer3" to="." method="_on_timer_player_3_timeout"]
+[connection signal="timeout" from="UI/PhonesUI/Player4_Phone/TimerPlayer4" to="." method="_on_timer_player_4_timeout"]

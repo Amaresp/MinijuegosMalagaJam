@@ -7,7 +7,8 @@ var random_song_list := ["La Marimorena", "Los hippos no mienten", "¿Qué va a 
 "Rojo fuego y Verde Hoja", "Por la boca muere el pez", "El universo debajo de mí", "Ave Juanjito", "Todo fue un error", "¿A quién no le va a gustar?", "El diablo", "El Mosca Go Global", "Hazte con todos", 
 "Lorem Ipsum Dolor Sit Amet", "Platino Puro", "Rubí y Zafiro", "Perla y Diamante", "Blanco y Negro", "Sol y Luna", "La esperanza cabalga sola", "La montaña", "El caldo de la abuela", "La torre batalla", 
 "Canción de la Curación", "Mundo Misterioso", "Rio Lunar", "Llévame a la luna", "El retorno del rey", "Hombre niño en paris", "El paraíso del ritmo", "Sinsentido e Insensibilidad", "Orgullosas y Prejuiciosas", 
-"El extranjero", "Prenderse fuego ante el olvido", "Caminar de puntillas sobre la ansiedad", "Fingir demencia contra la perdición", "Los hermanos de Jonas", "El bucle", "Señales en la lluvia", "Noches blancas"]
+"El extranjero", "Prenderse fuego ante el olvido", "Caminar de puntillas sobre la ansiedad", "Fingir demencia contra la perdición", "Los hermanos de Jonas", "El bucle", "Señales en la lluvia", "Noches blancas",
+"La tempestad de Montecristo", "El señor de la Trucha", "Reino de Corazones", "As del Aire", "Dale Zelda Dale", "Maravillosamente"]
 #endregion
 
 #region labels & images
@@ -16,9 +17,9 @@ var random_song_list := ["La Marimorena", "Los hippos no mienten", "¿Qué va a 
 $UI/NextSongUI/IMG_NextSong4/NextSongLabel4, $UI/NextSongUI/IMG_NextSong5/NextSongLabel5, $UI/NextSongUI/IMG_NextSong6/NextSongLabel6, $UI/NextSongUI/IMG_NextSong7/NextSongLabel7]
 @onready var next_song_image : Array[TextureRect] = [$UI/NextSongUI/IMG_NextSong1, $UI/NextSongUI/IMG_NextSong2, $UI/NextSongUI/IMG_NextSong3, $UI/NextSongUI/IMG_NextSong4,
  $UI/NextSongUI/IMG_NextSong5, $UI/NextSongUI/IMG_NextSong6, $UI/NextSongUI/IMG_NextSong7]
+@onready var next_song_player: AudioStreamPlayer = $UI/NextSongUI/NextSongPlayer
 @onready var button_image : Array[TextureRect] = [$UI/PhonesUI/Player1_Phone/ButtonPhone1, $UI/PhonesUI/Player2_Phone/ButtonPhone2, $UI/PhonesUI/Player3_Phone/ButtonPhone3, $UI/PhonesUI/Player4_Phone/ButtonPhone4]
 #endregion
-
 
 # lista de la siguiente canción
 var next_song_list : Array[String] = ["", "", "", "", "", "", "", ""]
@@ -26,11 +27,14 @@ var next_song_list : Array[String] = ["", "", "", "", "", "", "", ""]
 var player_song_list : Array[String] = []
 # lista de jugadores
 var player_list : Array[int] = []
+@onready var player_timer_list: Array[Timer] = [$UI/PhonesUI/Player1_Phone/TimerPlayer1, $UI/PhonesUI/Player2_Phone/TimerPlayer2, $UI/PhonesUI/Player3_Phone/TimerPlayer3, $UI/PhonesUI/Player4_Phone/TimerPlayer4]
+@onready var player_audio_list: Array[AudioStreamPlayer] = [$UI/PhonesUI/Player1_Phone/Player1Audio, $UI/PhonesUI/Player2_Phone/Player2Audio, $UI/PhonesUI/Player3_Phone/Player3Audio, $UI/PhonesUI/Player4_Phone/Player4Audio]
+var player_punishment : float = 0.35
 var player_color_list : Array[Color] = [Color(0.00, 0.61, 0.45, 1), Color(0.94, 0.89, 0.25, 1), Color(0.80, 0.47, 0.65, 1), Color(0.83, 0.36, 0, 1)]
-
+var player
 # lo que le queda a la siguiente canción
 @onready var song_timer: Timer = $Timer
-@onready var animation_player: AnimationPlayer = $UI/FingersUI/AnimationPlayer
+@onready var animation_player: Array[AnimationPlayer] = [$UI/PhonesUI/Player1_Phone/AnimationPlayer, $UI/PhonesUI/Player2_Phone/AnimationPlayer, $UI/PhonesUI/Player3_Phone/AnimationPlayer, $UI/PhonesUI/Player4_Phone/AnimationPlayer]
 
 var song_times := [6, 7, 8, 9]
 var song_modes := ["slow", "fast", "normal"]
@@ -49,40 +53,51 @@ func GameEnded(winner:int)-> void:
 	TransitionToNextMinigame()
 
 func OnPlayerPressed(playerId: int) -> void:
-	if(button_image[playerId].visible == true):
+	if(button_image[playerId].visible == true && animation_player && song_timer.time_left > 0):
 		# animación de jugador pulsando el móvil
-		animation_player.play("Player"+str(playerId + 1))
-		# aunmentar tiempo de espera del jugador para pulsar de nuevo
+		animation_player[playerId].play("Player"+str(playerId + 1))
 
 #region OnPlayerAnimationEnd
 
 func onPlayer1AnimationEnd():
+	player_audio_list[0].play()
 	button_image[0].visible=false
 	player_list.push_front(0)
 	next_song_list.push_front(player_song_list[0])
 	next_song_list.pop_back()
 	UpdateNextSongLabel(0)
+	player_timer_list[0].wait_time += player_punishment
+	player_timer_list[0].start()
 	
 func onPlayer2AnimationEnd():
+	player_audio_list[1].play()
 	button_image[1].visible=false
 	player_list.push_front(1)
 	next_song_list.push_front(player_song_list[1])
 	next_song_list.pop_back()
 	UpdateNextSongLabel(1)
+	player_timer_list[1].wait_time += player_punishment
+	player_timer_list[1].start()
 
 func onPlayer3AnimationEnd():
+	player_audio_list[2].play()
 	button_image[2].visible=false
 	player_list.push_front(2)
 	next_song_list.push_front(player_song_list[2])
 	next_song_list.pop_back()
 	UpdateNextSongLabel(2)
+	player_timer_list[2].wait_time += player_punishment
+	player_timer_list[2].start()
 
 func onPlayer4AnimationEnd():
+	player_audio_list[3].play()
 	button_image[3].visible=false
 	player_list.push_front(3)
 	next_song_list.push_front(player_song_list[3])
 	next_song_list.pop_back()
 	UpdateNextSongLabel(3)
+	player_timer_list[3].wait_time += player_punishment
+	player_timer_list[3].start()
 #endregion
 
 func SetUp() -> void:
@@ -120,6 +135,20 @@ func UpdateNextSongLabel(playerId: int) -> void:
 			next_song_image[pos].visible = true
 			label.text = str(pos+1) + ". " + next_song_list[pos]
 		pos += 1
+		next_song_player.pitch_scale = randf_range(0.8, 1.2)
+		next_song_player.play()
 
 func _on_timer_timeout() -> void:
 	GameEnded(player_list.front())
+	
+func _on_timer_player_1_timeout() -> void:
+	button_image[0].visible=true
+
+func _on_timer_player_2_timeout() -> void:
+	button_image[1].visible=true
+
+func _on_timer_player_3_timeout() -> void:
+	button_image[2].visible=true
+
+func _on_timer_player_4_timeout() -> void:
+	button_image[3].visible=true
