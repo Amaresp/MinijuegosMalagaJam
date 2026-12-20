@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MinigameData" format=3 uid="uid://brg1xfi1ojqra"]
+
+[ext_resource type="Script" uid="uid://drgtpugs7dwxs" path="res://Scripts/Minigames/MinigameData.gd" id="1_0q8ks"]
+[ext_resource type="Texture2D" uid="uid://blddelvn0vk5b" path="res://Minigames/BeerritasMinigame/Sprites/Tutorial.png" id="2_ns8wd"]
+
+[resource]
+script = ExtResource("1_0q8ks")
+minigameName = "Beerritas"
+description = "Intenta llenar tu vaso lo máximo posible, sin derramar, ni pasarte del objetivo."
+tutorialImage = ExtResource("2_ns8wd")
+developersAndPosition = Dictionary[String, String]({
+"Antonio": "De todo un poco"
+})
+metadata/_custom_type_script = "uid://drgtpugs7dwxs"
