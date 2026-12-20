@@ -11,6 +11,8 @@ class_name Minigamebeer
 
 @onready var winner := {%Grifo1:0}
 
+@onready var win := false
+
 const PLAYER_ACTIONS := {
 	0: "p1_button",
 	1: "p2_button",
@@ -52,7 +54,8 @@ func _process(delta: float) -> void:
 
 
 func GameEnded(winner:int)-> void:
-	ScoreManager.AddVictoryToPlayer(winner)
+	if winner > 0:
+		ScoreManager.AddVictoryToPlayer(winner)
 	#Hace que no pueda recibir más input el minijuego
 	StopMinigame()
 	await get_tree().create_timer(1).timeout
@@ -75,4 +78,8 @@ func end() -> void:
 		if !grifo.loser:
 			if grifo.cerveza + grifo.espuma > winner.values()[0]:
 				winner = {grifo:grifo.cerveza + grifo.espuma}
-	GameEnded(id_grifos[winner.keys()[0]])
+			win = true
+	if win: 
+		GameEnded(id_grifos[winner.keys()[0]])
+	else:
+		GameEnded(-1)
